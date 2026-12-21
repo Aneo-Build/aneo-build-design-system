@@ -1,0 +1,34 @@
+{
+  "$schema": "https://designsystemet.no/schemas/config/1.26.0.json",
+  "themes": {
+    "aneo": {
+      "colors": {
+        "accent": "#6B9E7C",
+        "blue": "#4481FF",
+        "yellow": "#FDBB00",
+        "coral": "#FF7050",
+        "grey": "#827970",
+        "neutral": "#000000",
+        "info": "#0A71C0",
+        "success": "#068718",
+        "warning": "#EA9B1B",
+        "danger": "#C01B1B"
+      },
+      "overrides": {
+        "colors": {
+          "neutral": {
+            "background-default": {
+              "light": "#F7F5EF"
+            },
+            "surface-default": {
+              "light": "#FFFFFF"
+            },
+            "text-default": {
+              "light": "#262322"
+            }
+          }
+        }
+      }
+    }
+  }
+}

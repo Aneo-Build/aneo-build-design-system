@@ -1,0 +1,31 @@
+# Runs on every pull request and on main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Contrast tests, types, build, MUI 5 and 9
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The colours must match designsystemet.config.json: regenerate and fail if anything changed.
+      - run: npm run colors && git diff --exit-code src/colors.generated.ts
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:preview
+      # Proves the theme still works with the MUI versions Monitor (5) and Reports (9) use.
+      - run: npm run check:mui5 -- 5 9
