@@ -6,6 +6,11 @@ Every release gets a version number. Apps choose when to update by changing the 
 - **Minor** (1.1.0): something new, e.g. a new token or component setting.
 - **Patch** (1.0.1): a fix that changes nothing an app relies on.
 
+## Unreleased
+
+- Builds with TypeScript 7 (no change for the apps).
+- Dependabot also keeps the GitHub Actions in CI up to date.
+
 ## 1.0.0 (2026-12-21)
 
 First version.
